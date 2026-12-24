@@ -52,5 +52,26 @@ while True:
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
+# '메뉴명'은 왼쪽 정렬(12칸), '단가', '수량', '금액'은 오른쪽 정렬합니다.
+if not cart:
+    print("주문 내역이 없습니다.")
+else:
+    print("=" * 35)
+    print(f"{'메뉴명':<12}{'단가':>6}{'수량':>6}{'금액':>9}")
+    print("-" * 35)
+    total_receipt_amount = 0
+for item in cart:
+    name = item["name"]
+    price = int(item["price"])
+    count = int(item["count"])
+    subtotal = price * count
+    total_receipt_amount += subtotal
+    print(f"{name:<12}{price:>6,}{count:>6}{subtotal:>9,}")
+print(f"{'합계 금액':<12}{total_receipt_amount:>21,}원")
+print("=" * 35)    
+    
+        
+
+
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
