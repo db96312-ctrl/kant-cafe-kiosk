@@ -75,3 +75,8 @@ print("=" * 35)
 
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+if total_receipt_amount >= 10000:
+    discount = int(total_receipt_amount * 0.1)
+    final_amount = total_receipt_amount - discount
+    print(f"{'할인금액(10%할인)':<12}{final_amount:>21}원")
+    print("=" * 35)    
